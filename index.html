@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Pitch VN – Bóng Đá Đường Phố & Phụ Kiện Tập Luyện</title>
+  <meta name="description" content="Cửa hàng và cộng đồng bóng đá đường phố: bóng tập luyện, giày futsal, trang phục thể thao thoáng khí.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 68px;
+    }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.14), transparent 60%);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 10px;
+      transition: background 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { background: var(--accent-dark); color: #fff; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-size: 0.98rem;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .btn-outline {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+    .feat-box {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .feat-box h4 { margin-bottom: 6px; font-size: 1.05rem; }
+    .feat-box p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Contact Form */
+    .contact-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: var(--muted); }
+    input, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .notice {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">URBAN<span>PITCH</span></div>
+      <nav class="nav-links">
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#uu-diem">Ưu điểm</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Phụ kiện Bóng đá Đường phố & Tập luyện</span>
+        <h1>Chơi bóng mọi lúc, mọi nơi<br>không cần sân cỏ</h1>
+        <p>Trang bị bóng tập luyện chống mài mòn, giày đế bằng bám sân và trang phục thể thao thoáng khí thiết kế riêng cho sân bê tông, phố đi bộ và không gian trong nhà.</p>
+        <a href="#san-pham" class="btn">Xem phụ kiện nổi bật</a>
+      </div>
+    </section>
+
+    <section id="san-pham">
+      <div class="container">
+        <h2 class="section-title">Bộ sưu tập Tập luyện & Đường phố</h2>
+        <p class="section-sub">Các sản phẩm đồng bộ như trong video quảng cáo</p>
+        <div class="grid">
+          <div class="card">
+            <div>
+              <div class="card-icon">⚽</div>
+              <h3>Bóng Street Pro Chống Mài Mòn</h3>
+              <p>Bề mặt da PU tăng cường độ bám, độ nảy thấp chuẩn đá đường phố và sân xi măng.</p>
+            </div>
+            <div>
+              <div class="price">320.000₫</div>
+              <a href="#lien-he" class="btn-outline">Đặt tư vấn ngay</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">👟</div>
+              <h3>Giày Đế Bằng Futsal Urban</h3>
+              <p>Đế cao su non chống trượt trên nền gạch, sàn gỗ trong nhà và mặt đường nhựa.</p>
+            </div>
+            <div>
+              <div class="price">690.000₫</div>
+              <a href="#lien-he" class="btn-outline">Đặt tư vấn ngay</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">👕</div>
+              <h3>Bộ Trang Phục Thoáng Khí Pro</h3>
+              <p>Chất vải mè co giãn 4 chiều, thấm hút mồ hôi nhanh khi vận động cường độ cao.</p>
+            </div>
+            <div>
+              <div class="price">249.000₫</div>
+              <a href="#lien-he" class="btn-outline">Đặt tư vấn ngay</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">🎒</div>
+              <h3>Túi Rút & Bơm Bóng Cầm Tay</h3>
+              <p>Bộ phụ kiện gọn nhẹ tiện mang theo bóng, giày và bình nước mỗi buổi tập.</p>
+            </div>
+            <div>
+              <div class="price">185.000₫</div>
+              <a href="#lien-he" class="btn-outline">Đặt tư vấn ngay</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="uu-diem" style="background: rgba(30, 41, 59, 0.3);">
+      <div class="container">
+        <h2 class="section-title">Vì sao chọn Urban Pitch?</h2>
+        <p class="section-sub">Cam kết minh bạch, dễ dàng đổi trả</p>
+        <div class="features">
+          <div class="feat-box">
+            <h4>Bền bỉ trên mặt sân cứng</h4>
+            <p>Vật liệu được chọn lọc riêng để chịu ma sát tốt trên sân bê tông và sàn tập trong nhà.</p>
+          </div>
+          <div class="feat-box">
+            <h4>Kiểm tra hàng trước khi nhận</h4>
+            <p>Hỗ trợ giao hàng toàn quốc, kiểm tra đúng mẫu mã và kích cỡ trước khi thanh toán.</p>
+          </div>
+          <div class="feat-box">
+            <h4>Hỗ trợ đổi size trong 7 ngày</h4>
+            <p>Đổi size giày và trang phục miễn phí nếu không vừa chân hoặc dáng người.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lien-he">
+      <div class="container">
+        <h2 class="section-title">Đăng ký tư vấn & Nhận báo giá</h2>
+        <p class="section-sub">Để lại thông tin, đội ngũ sẽ liên hệ xác nhận trong giờ hành chính</p>
+        <div class="contact-wrap">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Họ và tên</label>
+              <input type="text" id="name" placeholder="Nhập họ tên của bạn" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Số điện thoại</label>
+              <input type="tel" id="phone" placeholder="Ví dụ: 09xx xxx xxx" required>
+            </div>
+            <div class="form-group">
+              <label for="note">Sản phẩm quan tâm</label>
+              <textarea id="note" rows="3" placeholder="Ví dụ: Bóng Street Pro, Giày size 41..."></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Gửi thông tin tư vấn</button>
+            <div class="notice" id="formNotice">Cảm ơn bạn! Thông tin đã được ghi nhận.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#uu-diem">Chính sách đổi trả</a>
+        <a href="#lien-he">Chính sách bảo mật</a>
+        <a href="#lien-he">Điều khoản sử dụng</a>
+      </div>
+      <p>© 2026 Urban Pitch VN – Phụ kiện Bóng đá Đường phố & Thể thao. Mọi thông tin hỗ trợ vui lòng liên hệ qua biểu mẫu trên trang.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formNotice').style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
